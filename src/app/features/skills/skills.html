@@ -1,0 +1,46 @@
+<section class="skills-section" id="skills">
+
+  <app-section-heading
+    [eyebrow]="text.skills.eyebrow"
+    [title]="text.skills.title"
+    [titleHighlight]="text.skills.titleHighlight"
+    [subtitle]="text.skills.subtitle"
+  />
+
+  <div class="skills-grid">
+
+    @for (category of categories; track category.title) {
+
+      <article class="skill-card" appScrollReveal>
+
+        <div class="card-top">
+          <div class="skill-icon" aria-hidden="true">
+            {{ category.icon }}
+          </div>
+
+          <span class="category-label">
+            {{ text.skills.categoryLabel }}
+          </span>
+        </div>
+
+        <h3>{{ category.title }}</h3>
+
+        <p>{{ category.description }}</p>
+
+        <app-technology-tags
+          [technologies]="category.skills"
+          variant="skill"
+        />
+
+      </article>
+
+    }
+
+  </div>
+
+  <div class="skills-footer">
+    <span class="footer-dot"></span>
+    {{ text.skills.footer }}
+  </div>
+
+</section>

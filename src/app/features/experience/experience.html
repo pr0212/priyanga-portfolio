@@ -1,0 +1,54 @@
+<section class="experience-section" id="experience">
+
+  <app-section-heading
+    [eyebrow]="text.experience.eyebrow"
+    [title]="text.experience.title"
+    [titleHighlight]="text.experience.titleHighlight"
+    [subtitle]="text.experience.subtitle"
+  />
+
+  <div class="timeline">
+
+    @for (item of experiences; track $index) {
+
+      <article class="timeline-item" appScrollReveal>
+
+        <div class="timeline-marker"></div>
+
+        <div class="experience-card">
+
+          <div class="experience-header">
+            <div>
+              <span class="period">{{ item.period }}</span>
+              <h3>{{ item.role }}</h3>
+              <h4>{{ item.company }}</h4>
+            </div>
+
+            <span class="experience-number">
+              {{ $index + 1 }}
+            </span>
+          </div>
+
+          <p class="description">
+            {{ item.description }}
+          </p>
+
+          <ul class="highlights">
+            @for (highlight of item.highlights; track highlight) {
+              <li>{{ highlight }}</li>
+            }
+          </ul>
+
+          <app-technology-tags
+            [technologies]="item.technologies"
+          />
+
+        </div>
+
+      </article>
+
+    }
+
+  </div>
+
+</section>

@@ -1,0 +1,51 @@
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- Brand -->
+    <div class="footer-brand">
+
+      <a href="#home" class="logo">
+        {{ personal.name }}<span>.</span>
+      </a>
+
+      <p>
+        {{ personal.role }}
+        <br>
+        {{ text.footer.specialization }}
+      </p>
+
+    </div>
+
+    <!-- Footer Navigation -->
+    <nav
+      class="footer-links"
+      [attr.aria-label]="text.footer.navigationLabel"
+    >
+
+      @for (item of navigation; track item.path) {
+
+        <a [href]="item.path">
+          {{ item.label }}
+        </a>
+
+      }
+
+    </nav>
+
+  </div>
+
+  <div class="footer-bottom">
+
+    <p>
+      © {{ currentYear }} {{ personal.name }}.
+      {{ text.footer.rights }}
+    </p>
+
+    <p>
+      {{ text.footer.developedWith }}
+    </p>
+
+  </div>
+
+</footer>

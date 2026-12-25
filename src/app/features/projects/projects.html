@@ -1,0 +1,64 @@
+<section class="projects-section" id="projects">
+
+  <app-section-heading
+    [eyebrow]="text.projects.eyebrow"
+    [title]="text.projects.title"
+    [titleHighlight]="text.projects.titleHighlight"
+    [subtitle]="text.projects.subtitle"
+  />
+
+  <div class="projects-grid">
+
+    @for (project of projects; track project.number) {
+
+      <article
+        class="project-card"
+        [class.featured]="project.featured"
+        appScrollReveal
+      >
+
+        <div class="project-top">
+          <span class="project-number">
+            {{ project.number }}
+          </span>
+
+          <span class="project-category">
+            {{ project.category }}
+          </span>
+        </div>
+
+        <div class="project-content">
+
+          <h3>{{ project.name }}</h3>
+
+          <p class="project-description">
+            {{ project.description }}
+          </p>
+
+          <h4>
+            {{ text.projects.contributionsHeading }}
+          </h4>
+
+          <ul>
+            @for (contribution of project.contributions; track contribution) {
+              <li>{{ contribution }}</li>
+            }
+          </ul>
+
+        </div>
+
+        <div class="project-footer">
+
+          <app-technology-tags
+            [technologies]="project.technologies"
+          />
+
+        </div>
+
+      </article>
+
+    }
+
+  </div>
+
+</section>

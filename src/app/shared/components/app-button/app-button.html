@@ -1,0 +1,13 @@
+<a
+  class="app-button"
+  [class.primary]="variant() === 'primary'"
+  [class.outline]="variant() === 'outline'"
+  [href]="href()"
+  [attr.download]="download() ? '' : null"
+>
+  <span>{{ label() }}</span>
+
+  @if (icon()) {
+    <span aria-hidden="true">{{ icon() }}</span>
+  }
+</a>

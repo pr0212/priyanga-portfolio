@@ -1,0 +1,117 @@
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <div class="availability">
+      <span class="status-dot"></span>
+      {{ personal.role }}
+    </div>
+
+    <p class="greeting">
+      {{ text.home.greeting }}
+    </p>
+
+    <h1>{{ personal.name }}</h1>
+
+    <h2>{{ personal.tagline }}</h2>
+
+    <p class="description">
+      {{ personal.description }}
+    </p>
+
+    <div class="hero-actions">
+
+      <app-button [label]="text.home.viewWork" href="#projects" [icon]="text.common.externalArrow" />
+
+      <app-button [label]="text.home.downloadResume" [href]="personal.resumeUrl" variant="outline"
+        [icon]="text.common.downloadArrow" [download]="true" />
+
+      <app-button [label]="text.home.contactMe" href="#contact" variant="outline" />
+
+    </div>
+
+    <div class="hero-stats">
+
+      <div class="stat">
+        <strong>
+          {{ personal.totalExperience }}{{ text.common.plus }}
+        </strong>
+        <span>{{ text.home.yearsExperience }}</span>
+      </div>
+
+      <div class="stat">
+        <strong>
+          {{ personal.angularExperience }}{{ text.common.plus }}
+        </strong>
+        <span>{{ text.home.yearsAngular }}</span>
+      </div>
+
+      <div class="stat">
+        <strong>{{ personal.role }}</strong>
+        <span>{{ text.home.specialization }}</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+
+    <div class="glow"></div>
+
+    <div class="code-card">
+
+      <div class="code-header">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="code-content">
+
+        <p>
+          <span class="purple">
+            {{ text.home.codeKeyword }}
+          </span>
+          {{ text.home.codeVariable }} = &#123;
+        </p>
+
+        <p>
+          &nbsp;&nbsp;{{ text.home.codeName }}:
+          <span class="green">'{{ personal.name }}'</span>,
+        </p>
+
+        <p>
+          &nbsp;&nbsp;{{ text.home.codeRole }}:
+          <span class="green">'{{ personal.role }}'</span>,
+        </p>
+
+        <p>
+          &nbsp;&nbsp;{{ text.home.codeExperience }}:
+          <span class="orange">
+            '{{ personal.totalExperience }} {{ text.home.codeExperienceValue }}'
+          </span>,
+        </p>
+
+        <p>
+          &nbsp;&nbsp;{{ text.home.codeExpertise }}: [
+        </p>
+
+        @for (skill of text.home.codeSkills; track skill) {
+        <p>
+          &nbsp;&nbsp;&nbsp;&nbsp;
+          <span class="green">'{{ skill }}'</span>
+        </p>
+        }
+
+        <p>&nbsp;&nbsp;]</p>
+
+        <p>&#125;;</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

@@ -1,0 +1,134 @@
+<section class="about-section" id="about">
+
+  <!-- Section Heading -->
+  <app-section-heading [eyebrow]="text.about.eyebrow" [title]="text.about.title"
+    [titleHighlight]="text.about.titleHighlight" [subtitle]="text.about.subtitle" />
+
+  <div class="about-layout">
+
+    <!-- Left Side -->
+    <div class="about-content" appScrollReveal>
+
+      <div class="intro-label">
+        <span class="line"></span>
+        {{ text.about.introLabel }}
+      </div>
+
+      <h3>
+        {{ text.about.heading }}
+        <span>{{ text.about.headingHighlight }}</span>
+      </h3>
+
+      <p>
+        {{ personal.name }}.
+        {{ text.about.paragraphs[0] }}
+      </p>
+
+      <p>
+        {{ personal.totalExperience }}
+        {{ text.home.yearsExperience }},
+        {{ personal.angularExperience }}
+        {{ text.home.yearsAngular }}.
+      </p>
+
+      @for (paragraph of text.about.paragraphs.slice(1); track $index) {
+      <p>{{ paragraph }}</p>
+      }
+
+      <!-- Expertise Tags -->
+      <div class="about-tags">
+
+        @for (tag of text.about.tags; track tag) {
+        <span>{{ tag }}</span>
+        }
+
+      </div>
+
+      <!-- Projects Button -->
+      <a href="#projects" class="about-button">
+
+        {{ text.about.exploreProjects }}
+
+        <span aria-hidden="true">
+          {{ text.common.externalArrow }}
+        </span>
+
+      </a>
+
+    </div>
+
+    <!-- Right Side -->
+    <div class="about-highlights" appScrollReveal>
+      <div class="profile-photo-wrapper">
+        <div class="profile-photo">
+          <img [src]="personal.profileImage" [alt]="personal.name" loading="lazy" />
+        </div>
+      </div>
+      <!-- Experience Card -->
+      <div class="highlight-card featured">
+
+        <span class="card-number">
+          {{ text.about.highlights.experience.label }}
+        </span>
+
+        <strong>
+          {{ personal.totalExperience }}{{ text.common.plus }}
+        </strong>
+
+        <h4>
+          {{ text.about.highlights.experience.title }}
+        </h4>
+
+        <p>
+          {{ text.about.highlights.experience.description }}
+        </p>
+
+      </div>
+
+      <!-- Angular Card -->
+      <div class="highlight-card">
+
+        <span class="card-number">
+          {{ text.about.highlights.angular.label }}
+        </span>
+
+        <strong>
+          {{ personal.angularExperience }}{{ text.common.plus }}
+        </strong>
+
+        <h4>
+          {{ text.about.highlights.angular.title }}
+        </h4>
+
+        <p>
+          {{ text.about.highlights.angular.description }}
+        </p>
+
+      </div>
+
+      <!-- Cross-Platform Card -->
+      <div class="highlight-card">
+
+        <span class="card-number">
+          {{ text.about.highlights.crossPlatform.label }}
+        </span>
+
+        <strong>
+          {{ text.about.highlights.crossPlatform.value }}
+        </strong>
+
+        <h4>
+          {{ text.about.highlights.crossPlatform.title }}
+        </h4>
+
+        <p>
+          {{ text.about.highlights.crossPlatform.description }}
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

@@ -1,0 +1,21 @@
+:host {
+  display: block;
+}
+
+.professional-moments-section {
+  padding: 110px 8%;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(139, 92, 246, 0.09),
+      transparent 55%
+    ),
+    #0d0d16;
+}
+
+@media (max-width: 768px) {
+  .professional-moments-section {
+    padding: 75px 5%;
+  }
+}

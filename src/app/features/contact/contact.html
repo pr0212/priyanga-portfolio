@@ -1,0 +1,92 @@
+<section class="contact-section" id="contact">
+
+  <div class="contact-container">
+
+    <!-- Contact Badge -->
+    <div class="contact-badge">
+      <span class="status-dot"></span>
+
+      {{ text.contact.badge }}
+    </div>
+
+    <!-- Contact Heading -->
+    <h2>
+      {{ text.contact.heading }}
+
+      <span>
+        {{ text.contact.headingHighlight }}
+      </span>
+    </h2>
+
+    <!-- Description -->
+    <p class="contact-description">
+      {{ text.contact.description }}
+    </p>
+
+    <!-- Contact Actions -->
+    <div class="contact-actions">
+
+      <!-- Email Button -->
+      <a
+        class="email-button"
+        [href]="'mailto:' + personal.email"
+      >
+        {{ text.contact.sayHello }}
+
+        <span aria-hidden="true">
+          {{ text.common.externalArrow }}
+        </span>
+      </a>
+
+      <!-- Copy Email Button -->
+      <button
+        type="button"
+        class="copy-button"
+        (click)="copyEmail()"
+      >
+        {{
+          copied
+            ? text.contact.emailCopied
+            : text.contact.copyEmail
+        }}
+      </button>
+
+    </div>
+
+    <!-- Social Links -->
+    <div class="social-links">
+
+      <a
+        [href]="personal.linkedin"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {{ text.contact.linkedin }}
+
+        <span aria-hidden="true">
+          {{ text.common.externalArrow }}
+        </span>
+      </a>
+
+      <a
+        [href]="personal.github"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {{ text.contact.github }}
+
+        <span aria-hidden="true">
+          {{ text.common.externalArrow }}
+        </span>
+      </a>
+
+    </div>
+
+    <!-- Email Address -->
+    <div class="contact-email">
+      {{ personal.email }}
+    </div>
+
+  </div>
+
+</section>

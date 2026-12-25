@@ -1,0 +1,20 @@
+<section
+  class="professional-moments-section"
+  id="professional-moments"
+>
+
+  <app-section-heading
+    [eyebrow]="text.professionalMoments.eyebrow"
+    [title]="text.professionalMoments.title"
+    [titleHighlight]="text.professionalMoments.titleHighlight"
+    [subtitle]="text.professionalMoments.subtitle"
+  />
+
+  <app-photo-carousel
+    [photos]="photos"
+    [previousLabel]="text.carousel.previous"
+    [nextLabel]="text.carousel.next"
+    [emptyLabel]="text.carousel.empty"
+  />
+
+</section>

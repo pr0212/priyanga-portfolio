@@ -1,0 +1,10 @@
+<div
+  class="technology-tags"
+  [class.skill-variant]="variant() === 'skill'"
+>
+  @for (technology of technologies(); track technology) {
+    <span class="technology-tag">
+      {{ technology }}
+    </span>
+  }
+</div>
